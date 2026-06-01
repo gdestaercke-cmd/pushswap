@@ -70,3 +70,16 @@ void free_stack(t_stack **a)
 		*a = tmp;
 	}
 }
+
+int     ft_lstsize(t_stack *lst)
+{
+        int     count;
+
+        count = 0;
+        while (lst != NULL)
+        {
+                count++;
+                lst = lst->next;
+        }
+        return (count);
+}

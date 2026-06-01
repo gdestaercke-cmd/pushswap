@@ -1,6 +1,21 @@
 #include "push_swap.h"
 
-void buble_sort(t_stack **a, t_stack **b)
+void buble_sort(t_stack **a)
 {
-	while ()
+	int		i;
+	int 	j;
+	int		len;
+
+	len = ft_lstsize(*a);
+	i = 0;
+	while (i < len - 1)
+	{
+		j = 0;
+		while (j < size - 1 -i)
+		{
+			if ((*a)->value > (*a)->next->value)
+				sa(a)
+		}
+	}
+	
 }
