@@ -11,11 +11,13 @@ void buble_sort(t_stack **a)
 	while (i < len - 1)
 	{
 		j = 0;
-		while (j < size - 1 -i)
+		while (j < len - 1 - i)
 		{
 			if ((*a)->value > (*a)->next->value)
-				sa(a)
+				sa(a);
+			j++;
 		}
+		i++;
 	}
 	
 }

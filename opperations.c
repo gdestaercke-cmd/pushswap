@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-void	sa(t_stack **a)
+void	sa(t_stack **a, int print)
 {
 	t_stack *first;
 	t_stack *second;
@@ -12,10 +12,11 @@ void	sa(t_stack **a)
 	first->next = second->next;
 	second->next = first;
 	*a = second;
-	write(1, "sa\n", 3);
+	if (print)
+		write(1, "sa\n", 3);
 }
 
-void	sb(t_stack **b)
+void	sb(t_stack **b, int print)
 {
 	t_stack *first;
 	t_stack *second;
@@ -27,19 +28,21 @@ void	sb(t_stack **b)
 	first->next = second->next;
 	second->next = first;
 	*b = second;
-	write(1, "sb\n", 3);
+	if (print)
+		write(1, "sb\n", 3);
 }
 
-void	ss(t_stack **a, t_stack **b)
+void	ss(t_stack **a, t_stack **b, int print)
 {
-	sa(a);
-	sb(b);
-	write(1, "ss\n", 3);
+	sa(a, 0);
+	sb(b, 0);
+	if (print)
+		write(1, "ss\n", 3);
 }
 
-void pa(t_stack **a, t_stack **b)
+void pa(t_stack **a, t_stack **b, int print)
 {
-	t_stack tmp;
+	t_stack *tmp;
 
 	if(!*b)
 		return ;
@@ -47,5 +50,69 @@ void pa(t_stack **a, t_stack **b)
 	*b = (*b)->next;
 	tmp->next = *a;
 	*a = tmp;
-	write(1, "pa\n", 3); 
+	if (print)
+		write(1, "pa\n", 3); 
+}
+
+void pb(t_stack **a, t_stack **b, int print)
+{
+	t_stack *tmp;
+
+	if(!*a)
+		return ;
+	tmp = *a;
+	*a = (*a)->next;
+	tmp->next = *b;
+	*b = tmp;
+	if (print)
+		write(1, "pb\n", 3); 
+}
+
+void 	ra(t_stack **a, int print)
+{
+	t_stack *first;
+	t_stack *last;
+
+	if (!*a || !(*a)->next)
+		return ;
+	first = *a;
+	last = *a;
+	while (last->next)
+		last = last->next;
+	*a = first->next;
+	first->next = NULL;
+	last->next = first;
+	if(print)
+		write(1, "ra\n", 3);
+}
+
+void 	rb(t_stack **b, int print)
+{
+	t_stack *first;
+	t_stack *last;
+
+	if (!*b || !(*b)->next)
+		return ;
+	first = *b;
+	last = *b;
+	while (last->next)
+		last = last->next;
+	*b = first->next;
+	first->next = NULL;
+	last->next = first;
+	if(print)
+		write(1, "rb\n", 3);
+}
+
+void 	rr(t_stack **a, t_stack **b, int print)
+{
+	ra(a, 0);
+	rb(b, 0);
+	if (print)
+		write(1, "rr\n", 3);
+}
+
+void	rra(t_stack **a, int print)
+{
+	t_stack *last;
 }
