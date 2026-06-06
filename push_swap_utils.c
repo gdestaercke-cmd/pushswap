@@ -83,3 +83,18 @@ int     ft_lstsize(t_stack *lst)
         }
         return (count);
 }
+
+void update_index(t_stack **a)
+{
+	t_stack *current;
+	int index;
+
+	current = *a;
+	index = 0;
+	while (current != NULL)
+	{
+		current->index = index;
+		index++;
+		current = current->next;
+	}
+}
