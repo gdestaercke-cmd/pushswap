@@ -3,17 +3,28 @@
 void	push_to_stack(t_stack **a, int nb)
 {
 	t_stack *new;
+	t_stack *current;
 
 	new = malloc(sizeof(t_stack));
 	if (!new)
 		error_exit(a);
+	current = *a;
 	new->value = nb;
 	new->index = 0;
-	new->next = *a;
-	new->prev = NULL;
-	if (*a)
-		(*a)->prev = new;
-	*a = new;
+	if (!*a)
+	{
+		new->next = NULL;
+		new->prev = NULL;
+		*a = new;
+	}
+	else
+	{
+		while (current->next != NULL)
+			current = current->next;
+		new->next = NULL;
+		new->prev = current;
+		current->next = new;
+	}
 }
 
 long	ft_atol(char *str)

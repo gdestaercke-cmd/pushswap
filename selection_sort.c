@@ -48,37 +48,44 @@ void push_b(t_stack *min_node, t_stack **a, t_stack **b)
 
 void	sort_last(t_stack **a)
 {
-	if ((*a)->value < (*a)->next->value && (*a)->next->value > (*a)->next->next->value && (*a)->value < (*a) ->next->next->value)
+	if ((*a)->next->next == NULL)
+		sa(a, 1);
+	else if ((*a)->value < (*a)->next->value && (*a)->next->value > (*a)->next->next->value && (*a)->value < (*a) ->next->next->value)
 	{
 		rra(a, 1);
 		sa(a, 1);
-		//write(1, "1", 1);
 	}
 	else if ((*a)->value > (*a)->next->value && (*a)->next->value < (*a)->next->next->value && (*a)->value < (*a)->next->next->value)
-	{
 		sa(a, 1);
-		//write(1, "2", 1);
-	}
 	else if ((*a)->value > (*a)->next->value && (*a)->next->value < (*a)->next->next->value && (*a)->value > (*a)->next->next->value)
-	{
 		ra(a, 1);
-		//write(1, "3", 1);
-	}
 	else if ((*a)->value < (*a)->next->value && (*a)->next->value > (*a)->next->next->value && (*a)->value > (*a) ->next->next->value)
-	{
 		rra(a, 1);
-		//write(1, "4", 1);
-	}
 	else if ((*a)->value > (*a)->next->value && (*a)->next->value > (*a)->next->next->value)
 	{
 		sa(a, 1);
 		rra(a, 1);
-		//write(1, "5", 1);
 	}
+}
+
+int		is_already_sorted(t_stack **a)
+{
+	t_stack *current;
+
+	current = *a;
+	while (current->next != NULL)
+	{
+		if (current->value > current->next->value)
+			return (0);
+		current = current->next;
+	}
+	return (1);
 }
 
 void	selection_sort(t_stack **a, t_stack **b)
 {
+	if (is_already_sorted(a))
+		return ;
 	while (ft_lstsize(*a) > 3)
 		push_b(find_min(a), a, b);
 	sort_last(a);

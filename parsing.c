@@ -5,7 +5,9 @@ void parsing(int ac, char **av, t_stack **a)
 	int i;
 	int j;
 	long nb;
-		
+
+	if (ac < 3)
+		error_exit(a);	
 	i = 1;
 	while (i < ac)
 	{
