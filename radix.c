@@ -17,7 +17,7 @@ void	assign_ranks(t_stack **a)
 				rank++;
 			runner = runner->next;
 		}
-		current->index = rank;
+		current->rank = rank;
 		current = current->next;
 	}
 }

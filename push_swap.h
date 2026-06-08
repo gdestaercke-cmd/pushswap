@@ -9,6 +9,7 @@ typedef struct s_stack
 {
 	int		value;
 	int		index;
+	int		rank;
 	struct s_stack *next;
 	struct s_stack *prev;
 }	t_stack;

@@ -109,3 +109,25 @@ void update_index(t_stack **a)
 		current = current->next;
 	}
 }
+
+void    assign_ranks(t_stack **a)
+{
+        t_stack *current;
+        t_stack *runner;
+        int rank;
+
+        current = *a;
+        while (current != NULL)
+        {
+                runner = *a;
+                rank = 0;
+                while (runner != NULL)
+                {
+                        if (current->value > runner->value)
+                                rank++;
+                        runner = runner->next;
+                }
+                current->rank = rank;
+                current = current->next;
+        }
+}
