@@ -49,7 +49,7 @@ void	radix_sort(t_stack **a, t_stack **b)
 		}
 		while (ft_lstsize(*b) > 0)
 			pa(a, b, 1);
-		i++;988
+		i++;
 	}
 	
 }

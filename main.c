@@ -2,7 +2,7 @@
 
 #include <stdio.h>
 
-/*int main(int ac, char **av)
+int main(int ac, char **av)
 {
 	t_stack *a;
 	t_stack *b;
@@ -20,9 +20,9 @@
 	printf("\n");
 	free_stack(&a);
 	return (0);
-}*/
+}
 
-int main(int ac, char **av)
+/*int main(int ac, char **av)
 {
 	t_stack *a;
 	t_stack *b;
@@ -48,4 +48,4 @@ int main(int ac, char **av)
 	printf("\n");
 	free_stack(&a);
 	return (0);
-}
+}*/

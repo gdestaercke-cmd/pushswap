@@ -1,10 +1,22 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   selection_sort.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jmoerman <jmoerman@student.42.be>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/06/08 13:13:27 by jmoerman          #+#    #+#             */
+/*   Updated: 2026/06/08 14:02:36 by jmoerman         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 t_stack	*find_min(t_stack **a)
 {
-	t_stack *min_node;
-	t_stack *current;
-	int min_value;
+	t_stack	*min_node;
+	t_stack	*current;
+	int		min_value;
 
 	current = *a;
 	min_value = INT_MAX;
@@ -21,9 +33,9 @@ t_stack	*find_min(t_stack **a)
 	return (min_node);
 }
 
-void push_b(t_stack *min_node, t_stack **a, t_stack **b)
+void	push_b(t_stack *min_node, t_stack **a, t_stack **b)
 {
-	int len;
+	int	len;
 
 	len = ft_lstsize(*a);
 	update_index(a);
@@ -48,29 +60,36 @@ void push_b(t_stack *min_node, t_stack **a, t_stack **b)
 
 void	sort_last(t_stack **a)
 {
+	int	a0;
+	int	a1;
+	int	a2;
+
 	if ((*a)->next->next == NULL)
-		sa(a, 1);
-	else if ((*a)->value < (*a)->next->value && (*a)->next->value > (*a)->next->next->value && (*a)->value < (*a) ->next->next->value)
+		return (sa(a, 1));
+	a0 = (*a)->value;
+	a1 = (*a)->next->value;
+	a2 = (*a)->next->next->value;
+	if (a0 > a1 && a1 < a2 && a0 < a2)
 	{
 		rra(a, 1);
 		sa(a, 1);
 	}
-	else if ((*a)->value > (*a)->next->value && (*a)->next->value < (*a)->next->next->value && (*a)->value < (*a)->next->next->value)
+	else if (a0 > a1 && a1 > a2 && a0 < a2)
 		sa(a, 1);
-	else if ((*a)->value > (*a)->next->value && (*a)->next->value < (*a)->next->next->value && (*a)->value > (*a)->next->next->value)
+	else if (a0 > a1 && a1 < a2 && a0 > a2)
 		ra(a, 1);
-	else if ((*a)->value < (*a)->next->value && (*a)->next->value > (*a)->next->next->value && (*a)->value > (*a) ->next->next->value)
+	else if (a0 < a1 && a1 > a2 && a0 > a2)
 		rra(a, 1);
-	else if ((*a)->value > (*a)->next->value && (*a)->next->value > (*a)->next->next->value)
+	else if (a0 > a1 && a1 > a2)
 	{
 		sa(a, 1);
 		rra(a, 1);
 	}
 }
 
-int		is_already_sorted(t_stack **a)
+int	is_already_sorted(t_stack **a)
 {
-	t_stack *current;
+	t_stack	*current;
 
 	current = *a;
 	while (current->next != NULL)

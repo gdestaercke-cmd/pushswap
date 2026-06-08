@@ -1,9 +1,21 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   opperations.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jmoerman <jmoerman@student.42.be>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/06/08 14:13:39 by jmoerman          #+#    #+#             */
+/*   Updated: 2026/06/08 14:15:16 by jmoerman         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 void	sa(t_stack **a, int print)
 {
-	t_stack *first;
-	t_stack *second;
+	t_stack	*first;
+	t_stack	*second;
 
 	if (!*a || !(*a)->next)
 		return ;
@@ -18,8 +30,8 @@ void	sa(t_stack **a, int print)
 
 void	sb(t_stack **b, int print)
 {
-	t_stack *first;
-	t_stack *second;
+	t_stack	*first;
+	t_stack	*second;
 
 	if (!*b || !(*b)->next)
 		return ;

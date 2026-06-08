@@ -34,9 +34,13 @@ void	rrr(t_stack **a, t_stack **b, int print);
 
 void	selection_sort(t_stack **a, t_stack **b);
 
-void update_index(t_stack **a);
+void	update_index(t_stack **a);
 
-int     ft_lstsize(t_stack *lst);
+int	ft_lstsize(t_stack *lst);
 
 void	assign_ranks(t_stack **a);
+
+char    **ft_split(char const *s, char c);
+
+void    parse_token(char *str, t_stack **a);
 #endif
