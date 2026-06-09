@@ -131,3 +131,13 @@ void    assign_ranks(t_stack **a)
                 current = current->next;
         }
 }
+
+int     ft_sqrt(int n)
+{
+        int     i;
+
+        i = 0;
+        while (i * i < n)
+                i++;
+        return (i);
+}
