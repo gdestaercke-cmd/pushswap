@@ -12,7 +12,7 @@ void	chunk_based_sort(t_stack **a, t_stack **b)
 	if (is_already_sorted(a))
 		return ;
 	size = ft_lstsize(*a);
-	chunk_size = ft_sqrt(size);
+	chunk_size = ft_sqrt(size) + 5;
 	num_chunk = (size + chunk_size - 1) / chunk_size;
 	assign_ranks(a);
 	update_index(a);
@@ -65,20 +65,15 @@ int	ft_sqrt(int n)
 t_stack	*chunk_exist_in_a(t_stack **a, int chunk_size, int i)
 {
 	t_stack *current;
-	t_stack	*closer;
 
 	current = *a;
-	closer = NULL;
 	while (current != NULL)
 	{
 		if(current->rank >= (i * chunk_size) && current->rank <= (i + 1) * chunk_size - 1)
-		{
-			if (closer == NULL || delta(closer, a) > delta(current, a))
-				closer = current;
-		}
+			return (current);
 	current = current->next;
 	}
-	return (closer);
+	return (NULL);
 }
 
 t_stack	*find_max(t_stack **b)
@@ -123,18 +118,6 @@ void	pull_a(t_stack **a, t_stack **b, t_stack *max_node)
 		pa(a, b, 1);
 	}
 }
-
-/*void	print_b(t_stack **b)
-{
-	t_stack *current;
-
-	current = *b;
-	while (current != NULL)
-	{
-		printf("%d\n", current->value);
-		current = current->next;
-	}
-}*/
 
 int	delta(t_stack *node, t_stack **a)
 {
