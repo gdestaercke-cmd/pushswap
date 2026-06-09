@@ -29,7 +29,7 @@ void	push_to_stack(t_stack **a, int nb)
 
 
 
-int check_duplicate(t_stack *stack,  int num)
+int	check_duplicate(t_stack *stack,  int num)
 {
 	while (stack  != NULL)
 	{

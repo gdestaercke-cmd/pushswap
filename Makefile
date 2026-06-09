@@ -1,9 +1,10 @@
 NAME    = push_swap
 CC      = cc
-CFLAGS  = -Wall -Wextra -Werror -I include
+CFLAGS  = -Wall -Wextra -Werror -g3
+rm	= rm -f
+INCLUDE	= -I .
 
 SRCS    = main.c \
-          ft_split.c \
           opperations/opperation_r_rr.c \
           opperations/opperation_combo.c \
           opperations/opperation_s_p.c \
@@ -12,7 +13,6 @@ SRCS    = main.c \
           utils/ft_lstsize.c \
           utils/push_swap_utils.c \
           parsing.c \
-          push_swap_utils.c \
           radix.c \
           selection_sort.c \
 
@@ -21,10 +21,10 @@ OBJS    = $(SRCS:.c=.o)
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -o $(NAME) $(LDFLAGS)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
 %.o: %.c
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
 
 clean:
 	rm -f $(OBJS)

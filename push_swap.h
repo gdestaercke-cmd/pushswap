@@ -15,7 +15,7 @@ typedef struct s_stack
 
 long	ft_atol(char *str);
 void	push_to_stack(t_stack **a, int nb);
-int		 (t_stack *stack,  int num);
+int	check_duplicate(t_stack *stack,  int num);
 void	error_exit(t_stack **a);
 void	parsing(int ac, char **av, t_stack **a);
 void	free_stack(t_stack **a);
@@ -40,9 +40,9 @@ int	ft_lstsize(t_stack *lst);
 
 void	assign_ranks(t_stack **a);
 
-void	radix_sort(t_stack **a, t_stack **b)
+void	radix_sort(t_stack **a, t_stack **b);
 
-void	execut_radix(t_stack **a, t_stack **b, int size, int max_bits)
+void	execut_radix(t_stack **a, t_stack **b, int size, int max_bits);
 
 char    **ft_split(char const *s, char c);
 

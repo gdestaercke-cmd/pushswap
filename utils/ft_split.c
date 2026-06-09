@@ -6,11 +6,11 @@
 /*   By: gde-stae <gde-stae@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 17:07:38 by gde-stae          #+#    #+#             */
-/*   Updated: 2026/05/07 23:16:25 by gde-stae         ###   ########.fr       */
+/*   Updated: 2026/06/09 16:05:47 by gde-stae         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap"
+#include "push_swap.h"
 
 static int	ft_count_words(const char *s, char c)
 {
