@@ -9,7 +9,7 @@ int main(int ac, char **av)
 	a = NULL;
 	b = NULL;
 	parsing(ac, av, &a);
-	selection_sort(&a, &b);
+	chunk_based_sort(&a, &b);
 	t_stack *current = a;
 	printf ("---------------------------\nResult :\n");
 	while (current)
