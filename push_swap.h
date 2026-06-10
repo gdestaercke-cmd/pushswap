@@ -51,7 +51,6 @@ void    chunk_based_sort(t_stack **a, t_stack **b);
 int     ft_sqrt(int n);
 t_stack *chunk_exist_in_a(t_stack **a, int chunk_size, int i);
 t_stack *find_max(t_stack **b);
-void    pull_a(t_stack **a, t_stack **b, t_stack *max_node);
-void    print_b(t_stack **b);
-int     delta(t_stack *node, t_stack **a);
+void    pull_a(t_stack **a, t_stack **b);
+void    push_to_b(t_stack *node, int size, t_stack **a, t_stack **b);
 #endif
