@@ -6,7 +6,7 @@
 /*   By: jmoerman <jmoerman@student.42.be>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/08 13:13:27 by jmoerman          #+#    #+#             */
-/*   Updated: 2026/06/08 14:02:36 by jmoerman         ###   ########.fr       */
+/*   Updated: 2026/06/10 20:01:17 by gde-stae         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,6 +103,7 @@ int	is_already_sorted(t_stack **a)
 
 void	selection_sort(t_stack **a, t_stack **b)
 {
+	write(1, "selection_sort\n", 16);
 	if (is_already_sorted(a))
 		return ;
 	while (ft_lstsize(*a) > 3)

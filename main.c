@@ -1,7 +1,5 @@
 #include "push_swap.h"
 
-#include <stdio.h>
-
 int main(int ac, char **av)
 {
 	t_stack *a;
@@ -9,15 +7,16 @@ int main(int ac, char **av)
 	a = NULL;
 	b = NULL;
 	parsing(ac, av, &a);
+	//radix_sort(&a, &b);
 	selection_sort(&a, &b);
 	t_stack *current = a;
-	printf ("---------------------------\nResult :\n");
+	ft_printf ("---------------------------\nResult :\n");
 	while (current)
 	{
-    	printf("%d|", current->value);
+    	ft_printf("%d|", current->value);
     	current = current->next;
 	}
-	printf("\n");
+	ft_printf("\n");
 	free_stack(&a);
 	return (0);
 }

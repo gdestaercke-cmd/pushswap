@@ -4,6 +4,7 @@
 # include <stdlib.h>
 # include <unistd.h>
 # include <limits.h>
+#include <stdarg.h>
 
 typedef struct s_stack
 {
@@ -36,12 +37,16 @@ void	selection_sort(t_stack **a, t_stack **b);
 
 void	update_index(t_stack **a);
 
+int	ft_putchar_fd(char c, int fd);
+int	printf_putstr(char *s);
+int	printf_putnbr(int nb);
+
+int	ft_printf(const char *format, ...);
+
 int	ft_lstsize(t_stack *lst);
 
 void	assign_ranks(t_stack **a);
-
 void	radix_sort(t_stack **a, t_stack **b);
-
 void	execut_radix(t_stack **a, t_stack **b, int size, int max_bits);
 
 char    **ft_split(char const *s, char c);

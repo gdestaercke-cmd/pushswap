@@ -12,6 +12,7 @@ SRCS    = main.c \
           utils/ft_atol.c \
           utils/ft_lstsize.c \
           utils/push_swap_utils.c \
+          utils/ft_printf.c \
           parsing.c \
           radix.c \
           selection_sort.c \
