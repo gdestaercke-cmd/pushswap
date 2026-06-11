@@ -47,10 +47,12 @@ void    parse_token(char *str, t_stack **a);
 
 int     is_already_sorted(t_stack **a);
 
-void    chunk_based_sort(t_stack **a, t_stack **b);
+void    chunk_base_sort(t_stack **a, t_stack **b);
 int     ft_sqrt(int n);
 t_stack *chunk_exist_in_a(t_stack **a, int chunk_size, int i);
 t_stack *find_max(t_stack **b);
 void    pull_a(t_stack **a, t_stack **b);
 void    push_to_b(t_stack *node, int size, t_stack **a, t_stack **b);
+
+float	compute_disorder(t_stack **a);
 #endif

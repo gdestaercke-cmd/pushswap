@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   chunk_base_sort.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jmoerman <jmoerman@student.42.be>          +#+  +:+       +#+        */
+/*   By: grmi <grmi@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/10 12:58:52 by jmoerman          #+#    #+#             */
-/*   Updated: 2026/06/10 14:16:35 by jmoerman         ###   ########.fr       */
+/*   Updated: 2026/06/11 15:39:46 by grmi             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	chunk_based_sort(t_stack **a, t_stack **b)
+void	chunk_base_sort(t_stack **a, t_stack **b)
 {
 	int		size;
 	int		chunk_size;

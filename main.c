@@ -1,51 +1,26 @@
 #include "push_swap.h"
 
-#include <stdio.h>
-
-int main(int ac, char **av)
+int	main(int ac, char **av)
 {
 	t_stack *a;
-	t_stack *b;
-	a = NULL;
+	t_stack	*b;
+	float	disorder;
+
 	b = NULL;
+	a = NULL;
 	parsing(ac, av, &a);
-	selection_sort(&a, &b);
-	t_stack *current = a;
-	printf ("---------------------------\nResult :\n");
-	while (current)
+	disorder = compute_disorder(&a);
+	if (disorder < 0.2)
 	{
-    	printf("%d|", current->value);
-    	current = current->next;
+		selection_sort(&a, &b);
+		write(1, "selection\n", 10);
 	}
-	printf("\n");
-	free_stack(&a);
+	else if (disorder >= 0.2 && disorder < 0.5)
+	{
+		chunk_base_sort(&a, &b);
+		write(1, "chunk\n",6);
+	}
+	/*else
+		radix(&a, &b);*/
 	return (0);
 }
-
-/*int main(int ac, char **av)
-{
-	t_stack *a;
-	t_stack *b;
-	a = NULL;
-	b = NULL;
-	parsing(ac, av, &a);
-	t_stack *current = a;
-	assign_ranks(&a);
-	printf ("---------------------------\nValue :\n");
-	while (current)
-	{
-    	printf("%d|", current->value);
-    	current = current->next;
-	}
-	printf("\n");
-	current = a;
-	printf ("---------------------------\nIndex :\n");
-	while (current)
-	{
-    	printf("%d|", current->index);
-    	current = current->next;
-	}
-	printf("\n");
-	free_stack(&a);
-	return (0);
-}*/
