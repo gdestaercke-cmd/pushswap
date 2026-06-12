@@ -6,21 +6,36 @@
 /*   By: jmoerman <jmoerman@student.42.be>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/08 13:05:31 by jmoerman          #+#    #+#             */
-/*   Updated: 2026/06/08 14:11:36 by jmoerman         ###   ########.fr       */
+/*   Updated: 2026/06/12 17:22:50 by jmoerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	parsing(int ac, char **av, t_stack **a)
+int	parsing(int ac, char **av, t_stack **a)
 {
 	int		i;
 	int		j;
 	char	**tokens;
+	int	choice;
 
 	if (ac < 2)
 		error_exit(a);
+	choice = 3;
 	i = 1;
+	if (av[1][0] == '-' && av[1][1] =='-')
+        {
+                if (ft_strncmp(av[1], "--simple", 8) == 0)
+                        choice = 0;
+                else if (ft_strncmp(av[1], "--medium", 8) == 0)
+			choice = 1;
+                else if (ft_strncmp(av[1], "--complex", 9) == 0)
+			choice = 2;
+		else
+			error_exit(a);
+		write(1, "ok\n", 3);
+		i++;	
+        }
 	while (av[i])
 	{
 		j = 0;
@@ -34,6 +49,7 @@ void	parsing(int ac, char **av, t_stack **a)
 		}
 		i++;
 	}
+	return (choice);
 }
 
 void	parse_token(char *str, t_stack **a)
@@ -73,4 +89,4 @@ void	free_tokens(char **tokens)
 		i++;
 	}
 	free(tokens);
-}
+}		

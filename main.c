@@ -5,22 +5,26 @@ int	main(int ac, char **av)
 	t_stack *a;
 	t_stack	*b;
 	float	disorder;
+	int	choice;
 
 	b = NULL;
 	a = NULL;
-	parsing(ac, av, &a);
-	disorder = compute_disorder(&a);
-	if (disorder < 0.2)
-	{
+	choice = parsing(ac, av, &a);
+	if (choice == 0)
 		selection_sort(&a, &b);
-		write(1, "selection\n", 10);
-	}
-	else if (disorder >= 0.2 && disorder < 0.5)
-	{
+	else if (choice == 1)
 		chunk_base_sort(&a, &b);
-		write(1, "chunk\n",6);
-	}
-	/*else
+	/*else if (choice == 2)
 		radix(&a, &b);*/
+	else if (choice == 3)
+	{
+		disorder = compute_disorder(&a);
+		if (disorder < 0.2)
+			selection_sort(&a, &b);
+		else if (disorder >= 0.2 && disorder < 0.5)
+			chunk_base_sort(&a, &b);
+		/*else
+			radix(&a, &b);*/
+	}
 	return (0);
 }

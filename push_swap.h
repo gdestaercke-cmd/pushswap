@@ -18,7 +18,7 @@ long	ft_atol(char *str);
 void	push_to_stack(t_stack **a, int nb);
 int		check_duplicate(t_stack *stack,  int num);
 void	error_exit(t_stack **a);
-void	parsing(int ac, char **av, t_stack **a);
+int	parsing(int ac, char **av, t_stack **a);
 void	free_stack(t_stack **a);
 
 void	sa(t_stack **a, int print);
@@ -55,4 +55,5 @@ void    pull_a(t_stack **a, t_stack **b);
 void    push_to_b(t_stack *node, int size, t_stack **a, t_stack **b);
 
 float	compute_disorder(t_stack **a);
+int     ft_strncmp(const char *s1, const char *s2, size_t n);
 #endif
