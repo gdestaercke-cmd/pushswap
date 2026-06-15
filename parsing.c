@@ -6,7 +6,7 @@
 /*   By: jmoerman <jmoerman@student.42.be>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/08 13:05:31 by jmoerman          #+#    #+#             */
-/*   Updated: 2026/06/12 17:22:50 by jmoerman         ###   ########.fr       */
+/*   Updated: 2026/06/15 14:53:15 by jmoerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,6 @@ int	parsing(int ac, char **av, t_stack **a)
 			choice = 2;
 		else
 			error_exit(a);
-		write(1, "ok\n", 3);
 		i++;	
         }
 	while (av[i])
@@ -47,7 +46,9 @@ int	parsing(int ac, char **av, t_stack **a)
 			parse_token(tokens[j], a);
 			j++;
 		}
+		free_tokens(tokens);
 		i++;
+
 	}
 	return (choice);
 }

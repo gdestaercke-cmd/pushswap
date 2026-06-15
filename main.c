@@ -14,8 +14,8 @@ int	main(int ac, char **av)
 		selection_sort(&a, &b);
 	else if (choice == 1)
 		chunk_base_sort(&a, &b);
-	/*else if (choice == 2)
-		radix(&a, &b);*/
+	else if (choice == 2)
+		radix_sort(&a, &b);
 	else if (choice == 3)
 	{
 		disorder = compute_disorder(&a);
