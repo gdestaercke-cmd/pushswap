@@ -6,7 +6,7 @@
 /*   By: jmoerman <jmoerman@student.42.be>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/08 13:05:31 by jmoerman          #+#    #+#             */
-/*   Updated: 2026/06/15 14:53:15 by jmoerman         ###   ########.fr       */
+/*   Updated: 2026/06/15 16:58:28 by jmoerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,8 @@ int	parsing(int ac, char **av, t_stack **a)
 		i++;
 
 	}
+	if (*a == NULL)
+		error_exit(a);
 	return (choice);
 }
 
