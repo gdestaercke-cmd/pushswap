@@ -110,7 +110,7 @@ void update_index(t_stack **a)
 	}
 }
 
-void    assign_ranks(t_stack **a)
+/*void    assign_ranks(t_stack **a)
 {
         t_stack *current;
         t_stack *runner;
@@ -130,7 +130,7 @@ void    assign_ranks(t_stack **a)
                 current->rank = rank;
                 current = current->next;
         }
-}
+}*/
 
 int     ft_sqrt(int n)
 {

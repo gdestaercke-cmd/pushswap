@@ -6,13 +6,13 @@
 /*   By: gde-stae <gde-stae@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/09 12:31:38 by gde-stae          #+#    #+#             */
-/*   Updated: 2026/06/15 16:04:26 by jmoerman         ###   ########.fr       */
+/*   Updated: 2026/06/15 16:42:17 by jmoerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/*void    assign_ranks(t_stack **a)
+void    assign_ranks(t_stack **a)
 {
         t_stack *current;
         t_stack *runner;
@@ -32,7 +32,7 @@
                 current->index = rank;
                 current = current->next;
         }
-}*/
+}
 
 void    execut_radix(t_stack **a, t_stack **b, int size, int max_bits)
 {
@@ -65,6 +65,8 @@ void    radix_sort(t_stack **a, t_stack **b)
 
         if (!a || !b)
                 return ;
+	if (is_already_sorted(a))
+		return ;
         assign_ranks(a);
         size = ft_lstsize(*a);
         max_bits = 0;
