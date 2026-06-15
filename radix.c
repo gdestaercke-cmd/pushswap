@@ -6,7 +6,7 @@
 /*   By: gde-stae <gde-stae@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/09 12:31:38 by gde-stae          #+#    #+#             */
-/*   Updated: 2026/06/15 16:42:17 by jmoerman         ###   ########.fr       */
+/*   Updated: 2026/06/15 17:49:57 by jmoerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ void    execut_radix(t_stack **a, t_stack **b, int size, int max_bits)
 }
 
 
-void    radix_sort(t_stack **a, t_stack **b)
+void    radix_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
         int     max_bits;
         int     size;

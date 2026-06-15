@@ -6,7 +6,7 @@
 /*   By: jmoerman <jmoerman@student.42.be>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/08 13:13:27 by jmoerman          #+#    #+#             */
-/*   Updated: 2026/06/08 14:02:36 by jmoerman         ###   ########.fr       */
+/*   Updated: 2026/06/15 17:49:22 by jmoerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,7 +101,7 @@ int	is_already_sorted(t_stack **a)
 	return (1);
 }
 
-void	selection_sort(t_stack **a, t_stack **b)
+void	selection_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
 	if (is_already_sorted(a))
 		return ;

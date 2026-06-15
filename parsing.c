@@ -6,13 +6,13 @@
 /*   By: jmoerman <jmoerman@student.42.be>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/08 13:05:31 by jmoerman          #+#    #+#             */
-/*   Updated: 2026/06/15 16:58:28 by jmoerman         ###   ########.fr       */
+/*   Updated: 2026/06/15 17:35:13 by jmoerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	parsing(int ac, char **av, t_stack **a)
+int	parsing(int ac, char **av, t_stack **a, int *bench)
 {
 	int		i;
 	int		j;
@@ -23,13 +23,15 @@ int	parsing(int ac, char **av, t_stack **a)
 		error_exit(a);
 	choice = 3;
 	i = 1;
-	if (av[1][0] == '-' && av[1][1] =='-')
+	while (av[i][0] == '-' && av[i][1] =='-')
         {
-                if (ft_strncmp(av[1], "--simple", 8) == 0)
+		if (ft_strncmp(av[i], "--bench", 7) == 0)
+			*bench = 1;
+		else if (ft_strncmp(av[i], "--simple", 8) == 0)
                         choice = 0;
-                else if (ft_strncmp(av[1], "--medium", 8) == 0)
+                else if (ft_strncmp(av[i], "--medium", 8) == 0)
 			choice = 1;
-                else if (ft_strncmp(av[1], "--complex", 9) == 0)
+                else if (ft_strncmp(av[i], "--complex", 9) == 0)
 			choice = 2;
 		else
 			error_exit(a);

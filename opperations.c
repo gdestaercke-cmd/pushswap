@@ -6,13 +6,13 @@
 /*   By: jmoerman <jmoerman@student.42.be>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/08 14:13:39 by jmoerman          #+#    #+#             */
-/*   Updated: 2026/06/08 14:15:16 by jmoerman         ###   ########.fr       */
+/*   Updated: 2026/06/15 17:47:19 by jmoerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	sa(t_stack **a, int print)
+void	sa(t_stack **a, int print, t_bench *bench)
 {
 	t_stack	*first;
 	t_stack	*second;
@@ -28,7 +28,7 @@ void	sa(t_stack **a, int print)
 		write(1, "sa\n", 3);
 }
 
-void	sb(t_stack **b, int print)
+void	sb(t_stack **b, int print, t_bench *bench)
 {
 	t_stack	*first;
 	t_stack	*second;
@@ -44,7 +44,7 @@ void	sb(t_stack **b, int print)
 		write(1, "sb\n", 3);
 }
 
-void	ss(t_stack **a, t_stack **b, int print)
+void	ss(t_stack **a, t_stack **b, int print, , t_bench *bench)
 {
 	sa(a, 0);
 	sb(b, 0);
@@ -52,7 +52,7 @@ void	ss(t_stack **a, t_stack **b, int print)
 		write(1, "ss\n", 3);
 }
 
-void pa(t_stack **a, t_stack **b, int print)
+void pa(t_stack **a, t_stack **b, int print, , t_bench *bench)
 {
 	t_stack *tmp;
 
@@ -66,7 +66,7 @@ void pa(t_stack **a, t_stack **b, int print)
 		write(1, "pa\n", 3); 
 }
 
-void pb(t_stack **a, t_stack **b, int print)
+void pb(t_stack **a, t_stack **b, int print, , t_bench *bench)
 {
 	t_stack *tmp;
 
@@ -80,7 +80,7 @@ void pb(t_stack **a, t_stack **b, int print)
 		write(1, "pb\n", 3); 
 }
 
-void 	ra(t_stack **a, int print)
+void 	ra(t_stack **a, int print, , t_bench *bench)
 {
 	t_stack *first;
 	t_stack *last;
@@ -98,7 +98,7 @@ void 	ra(t_stack **a, int print)
 		write(1, "ra\n", 3);
 }
 
-void 	rb(t_stack **b, int print)
+void 	rb(t_stack **b, int print, t_bench *bench)
 {
 	t_stack *first;
 	t_stack *last;
@@ -116,7 +116,7 @@ void 	rb(t_stack **b, int print)
 		write(1, "rb\n", 3);
 }
 
-void 	rr(t_stack **a, t_stack **b, int print)
+void 	rr(t_stack **a, t_stack **b, int print, , t_bench *bench)
 {
 	ra(a, 0);
 	rb(b, 0);
@@ -124,7 +124,7 @@ void 	rr(t_stack **a, t_stack **b, int print)
 		write(1, "rr\n", 3);
 }
 
-void	rra(t_stack **a, int print)
+void	rra(t_stack **a, int print, t_bench *bench)
 {
 	t_stack *last;
 	t_stack *prev;
@@ -145,7 +145,7 @@ void	rra(t_stack **a, int print)
 		write(1, "rra\n", 4);
 }
 
-void	rrb(t_stack **b, int print)
+void	rrb(t_stack **b, int print, t_bench *bench)
 {
 	t_stack *last;
 	t_stack *prev;
@@ -166,7 +166,7 @@ void	rrb(t_stack **b, int print)
 		write(1, "rrb\n", 4);
 }
 
-void	rrr(t_stack **a, t_stack **b, int print)
+void	rrr(t_stack **a, t_stack **b, int print, t_bench *bench)
 {
 	rra(a, 0);
 	rrb(b, 0);
