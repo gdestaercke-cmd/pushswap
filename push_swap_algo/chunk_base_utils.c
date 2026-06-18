@@ -50,58 +50,54 @@ t_stack	*find_max(t_stack **b)
 	return (max_node);
 }
 
-void	pull_a(t_stack **a, t_stack **b, t_bench *bench)
+void    pull_a(t_stack **a, t_stack **b, t_bench *bench)
 {
-	t_stack	*max_node;
-	int	stack_size;
-	int	target_idx;
-	while (ft_lstsize(*b) != 0)
-	{
-		update_index(b);
-		max_node = find_max(b);
-		if (!(max_node = find_max(b)))
-			break ;
-		stack_size = ft_lstsize(*b);
-		target_idx = max_node->index;
-		if (max_node->index > ft_lstsize(*b) / 2)
-		{
-			while (target_idx++ < stack_size)
-				rrb(b, 1, bench);
-		}
-		else
-		{
-			while (target_idx-- > 0)
-				rb(b, 1, bench);
-		}
-		pa(a, b, 1, bench);
-	}
+        t_stack *max_node;
+
+        while (ft_lstsize(*b) != 0)
+        {
+                update_index(b);
+                max_node = find_max(b);
+                if (max_node->index > ft_lstsize(*b) / 2)
+                {
+                        while (max_node->index != 0)
+                        {
+                                rrb(b, 1, bench);
+                                update_index(b);
+                        }
+                        pa(a, b, 1, bench);
+                }
+                else
+                {
+                        while (max_node->index != 0)
+                        {
+                                rb(b, 1, bench);
+                                update_index(b);
+                        }
+                        pa(a, b, 1, bench);
+                }
+        }
 }
 
-void	push_to_b(t_stack *node, int size, t_stack **a, t_stack **b,
-			t_bench *bench)
+void    push_to_b(t_stack *node, int size, t_stack **a, t_stack **b,
+		t_bench *bench)
 {
-	int	stack_size;
-	int	target_idx;
-	
-	(void)size;
-	update_index(a);
-	stack_size = ft_lstsize(*a);
-	target_idx = node->index;
-	if (target_idx < stack_size / 2)
-	{
-		while (target_idx > 0)
-		{
-			ra(a, 1, bench);
-			target_idx--;
-		}
-	}
-	else
-	{
-		while (target_idx < stack_size)
-		{
-			rra(a, 1, bench);
-			target_idx++;
-		}
-	}
-	pb(a, b, 1, bench);
+        update_index(a);
+        if (node->index < size / 2)
+        {
+                while (node->index != 0)
+                {
+                        ra(a, 1, bench);
+                        update_index(a);
+                }
+        }
+        else
+        {
+                while (node->index != 0)
+                {
+                        rra(a, 1, bench);
+                        update_index(a);
+                }
+        }
+        pb(a, b, 1, bench);
 }

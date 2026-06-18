@@ -6,7 +6,7 @@
 /*   By: gde-stae <gde-stae@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/08 13:05:31 by jmoerman          #+#    #+#             */
-/*   Updated: 2026/06/18 14:07:44 by gde-stae         ###   ########.fr       */
+/*   Updated: 2026/06/18 17:11:47 by gde-stae         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,23 +23,23 @@ int	parsing(int ac, char **av, t_stack **a)
 		error_exit(a);
 	choice = 3;
 	i = 1;
-	if (av[1][0] == '-' && av[1][1] =='-')
+	while (i < ac && av[i][0] == '-' && av[i][1] == '-')
         {
-            if (ft_strcmp(av[1], "--simple") == 0)
+            if (ft_strcmp(av[i], "--simple") == 0)
                 choice = 0;
-            else if (ft_strcmp(av[1], "--medium") == 0)
+            else if (ft_strcmp(av[i], "--medium") == 0)
 				choice = 1;
-            else if (ft_strcmp(av[1], "--complex") == 0)
+            else if (ft_strcmp(av[i], "--complex") == 0)
 				choice = 2;
-			else if ((ft_strcmp(av[1], "--bench") == 0))
+			else if ((ft_strcmp(av[i], "--bench") == 0))
 				choice = 3;
-			else if ((ft_strcmp(av[1], "--adaptative") == 0))
+			else if ((ft_strcmp(av[i], "--adaptative") == 0))
 				choice = 3;
 			else
 				error_exit(a);
 			i++;
 		}
-	while (av[i])
+	while (i < ac && av[i])
 	{
 		j = 0;
 		tokens = ft_split(av[i], ' ');

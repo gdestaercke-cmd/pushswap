@@ -76,7 +76,7 @@ void	print_benchmark(t_strategy s, t_bench  *bench, double disorder);
 void	assign_ranks(t_stack **a);
 
 char    **ft_split(char const *s, char c);
-
+int	get_chunk_size(t_stack **a);
 void    parse_token(char *str, t_stack **a);
 
 int     is_already_sorted(t_stack **a);
