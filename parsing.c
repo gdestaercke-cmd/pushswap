@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jmoerman <jmoerman@student.42.be>          +#+  +:+       +#+        */
+/*   By: gde-stae <gde-stae@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/08 13:05:31 by jmoerman          #+#    #+#             */
-/*   Updated: 2026/06/15 16:58:28 by jmoerman         ###   ########.fr       */
+/*   Updated: 2026/06/18 14:07:44 by gde-stae         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ int	parsing(int ac, char **av, t_stack **a)
 	int		i;
 	int		j;
 	char	**tokens;
-	int	choice;
+	int		choice;
 
 	if (ac < 2)
 		error_exit(a);
@@ -25,16 +25,20 @@ int	parsing(int ac, char **av, t_stack **a)
 	i = 1;
 	if (av[1][0] == '-' && av[1][1] =='-')
         {
-                if (ft_strncmp(av[1], "--simple", 8) == 0)
-                        choice = 0;
-                else if (ft_strncmp(av[1], "--medium", 8) == 0)
-			choice = 1;
-                else if (ft_strncmp(av[1], "--complex", 9) == 0)
-			choice = 2;
-		else
-			error_exit(a);
-		i++;	
-        }
+            if (ft_strcmp(av[1], "--simple") == 0)
+                choice = 0;
+            else if (ft_strcmp(av[1], "--medium") == 0)
+				choice = 1;
+            else if (ft_strcmp(av[1], "--complex") == 0)
+				choice = 2;
+			else if ((ft_strcmp(av[1], "--bench") == 0))
+				choice = 3;
+			else if ((ft_strcmp(av[1], "--adaptative") == 0))
+				choice = 3;
+			else
+				error_exit(a);
+			i++;
+		}
 	while (av[i])
 	{
 		j = 0;
@@ -92,4 +96,4 @@ void	free_tokens(char **tokens)
 		i++;
 	}
 	free(tokens);
-}		
+}

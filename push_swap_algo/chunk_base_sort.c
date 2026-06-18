@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   chunk_base_sort.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: grmi <grmi@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: gde-stae <gde-stae@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/10 12:58:52 by jmoerman          #+#    #+#             */
-/*   Updated: 2026/06/11 15:39:46 by grmi             ###   ########.fr       */
+/*   Updated: 2026/06/18 01:14:39 by gde-stae         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	chunk_base_sort(t_stack **a, t_stack **b)
+void	chunk_base_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
 	int		size;
 	int		chunk_size;
@@ -33,10 +33,10 @@ void	chunk_base_sort(t_stack **a, t_stack **b)
 		node = chunk_exist_in_a(a, chunk_size, i);
 		while (node != NULL)
 		{
-			push_to_b(node, size, a, b);
+			push_to_b(node, size, a, b, bench);
 			node = chunk_exist_in_a(a, chunk_size, i);
 		}
 		i++;
 	}
-	pull_a(a, b);
+	pull_a(a, b, bench);
 }

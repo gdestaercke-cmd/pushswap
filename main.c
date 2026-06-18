@@ -1,39 +1,87 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: gde-stae <gde-stae@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/06/18 00:49:48 by gde-stae          #+#    #+#             */
+/*   Updated: 2026/06/18 14:01:06 by gde-stae         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+/* ************************************************************************** */
+/* */
+/* :::      ::::::::   */
+/* main.c                                             :+:      :+:    :+:   */
+/* +:+ +:+         +:+     */
+/* By: jmoerman <jmoerman@student.42.be>          +#+  +:+       +#+        */
+/* +#+#+#+#+#+   +#+           */
+/* Created: 2026/06/18 00:50:22 by jmoerman          #+#    #+#             */
+/* Updated: 2026/06/18 01:12:45 by jmoerman         ###   ########.fr       */
+/* */
+/* ************************************************************************** */
+
 #include "push_swap.h"
-#include <stdio.h>
+
+static void	execute_strategy(t_stack **a, t_stack **b, t_bench *bench,
+				int choice)
+{
+	float	disorder;
+
+	if (choice == 0 || ft_lstsize(*a) <= 5)
+		selection_sort(a, b, bench);
+	else if (choice == 1)
+		chunk_base_sort(a, b, bench);
+	else if (choice == 2)
+		radix_sort(a, b, bench);
+	else if (choice == 3)
+	{
+		disorder = compute_disorder(a);
+		if (disorder < 0.2)
+			selection_sort(a, b, bench);
+		else if (disorder < 0.5)
+			chunk_base_sort(a, b, bench);
+		else
+			radix_sort(a, b, bench);
+	}
+}
+
+static t_strategy	get_strat_enum(int choice, float disorder)
+{
+	if (choice == 0)
+		return (STRAT_SIMPLE);
+	if (choice == 1)
+		return (STRAT_MEDIUM);
+	if (choice == 2)
+		return (STRAT_COMPLEX);
+	if (disorder < 0.2)
+		return (STRAT_SIMPLE);
+	if (disorder < 0.5)
+		return (STRAT_MEDIUM);
+	return (STRAT_COMPLEX);
+}
 
 int	main(int ac, char **av)
 {
-	t_stack *a;
-	t_stack	*b;
-	t_stack	*current;
-	float	disorder;
-	int	choice;
+	t_stack		*a;
+	t_stack		*b;
+	t_bench		bench;
+	double		disorder;
+	int			choice;
 
 	b = NULL;
 	a = NULL;
+	ft_memset(&bench, 0, sizeof(t_bench));
 	choice = parsing(ac, av, &a);
-	if (choice == 0)
-		selection_sort(&a, &b);
-	else if (choice == 1)
-		chunk_base_sort(&a, &b);
-	else if (choice == 2)
-		radix_sort(&a, &b);
-	else if (choice == 3)
+	if (choice == -1 || !a)
 	{
-		disorder = compute_disorder(&a);
-		if (disorder < 0.2)
-			selection_sort(&a, &b);
-		else if (disorder >= 0.2 && disorder < 0.5)
-			chunk_base_sort(&a, &b);
-		else
-			radix_sort(&a, &b);
+		ft_printf("%sError\n", 2);
+		return (1);
 	}
-	current = a;
-	while (current != NULL)
-	{
-		printf(" %d |", current->value);
-		current = current->next;
-	}
-
+	disorder = (double)compute_disorder(&a);
+	execute_strategy(&a, &b, &bench, choice);
+	if (ac > 1 && ft_strcmp(av[1], "--bench") == 0)
+		print_benchmark(get_strat_enum(choice, disorder), &bench, disorder);
 	return (0);
 }

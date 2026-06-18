@@ -33,7 +33,7 @@ t_stack	*find_min(t_stack **a)
 	return (min_node);
 }
 
-void	push_b(t_stack *min_node, t_stack **a, t_stack **b)
+void	push_b(t_stack *min_node, t_stack **a, t_stack **b, t_bench *bench)
 {
 	int	len;
 
@@ -43,7 +43,7 @@ void	push_b(t_stack *min_node, t_stack **a, t_stack **b)
 	{
 		while (min_node->index != 0)
 		{
-			ra(a, 1);
+			ra(a, 1, bench);
 			update_index(a);
 		}
 	}
@@ -51,39 +51,39 @@ void	push_b(t_stack *min_node, t_stack **a, t_stack **b)
 	{
 		while (min_node->index != 0)
 		{
-			rra(a, 1);
+			rra(a, 1, bench);
 			update_index(a);
 		}
 	}
-	pb(a, b, 1);
+	pb(a, b, 1, bench);
 }
 
-void	sort_last(t_stack **a)
+void	sort_last(t_stack **a, t_bench *bench)
 {
 	int	a0;
 	int	a1;
 	int	a2;
 
 	if ((*a)->next->next == NULL)
-		return (sa(a, 1));
+		return (sa(a, 1, bench));
 	a0 = (*a)->value;
 	a1 = (*a)->next->value;
 	a2 = (*a)->next->next->value;
 	if (a0 > a1 && a1 < a2 && a0 < a2)
 	{
-		rra(a, 1);
-		sa(a, 1);
+		rra(a, 1, bench);
+		sa(a, 1, bench);
 	}
 	else if (a0 > a1 && a1 > a2 && a0 < a2)
-		sa(a, 1);
+		sa(a, 1, bench);
 	else if (a0 > a1 && a1 < a2 && a0 > a2)
-		ra(a, 1);
+		ra(a, 1, bench);
 	else if (a0 < a1 && a1 > a2 && a0 > a2)
-		rra(a, 1);
+		rra(a, 1, bench);
 	else if (a0 > a1 && a1 > a2)
 	{
-		sa(a, 1);
-		rra(a, 1);
+		sa(a, 1, bench);
+		rra(a, 1, bench);
 	}
 }
 
@@ -101,13 +101,13 @@ int	is_already_sorted(t_stack **a)
 	return (1);
 }
 
-void	selection_sort(t_stack **a, t_stack **b)
+void	selection_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
 	if (is_already_sorted(a))
 		return ;
 	while (ft_lstsize(*a) > 3)
-		push_b(find_min(a), a, b);
-	sort_last(a);
+		push_b(find_min(a), a, b, bench);
+	sort_last(a, bench);
 	while (ft_lstsize(*b) > 0)
-		pa(a, b, 1);
+		pa(a, b, 1, bench);
 }
