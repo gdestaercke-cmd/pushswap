@@ -58,6 +58,7 @@ t_stack *find_max(t_stack **b);
 void    pull_a(t_stack **a, t_stack **b, t_bench *bench);
 void    push_to_b(t_stack *node, int size, t_stack **a, t_stack **b, t_bench *bench);
 void    free_tokens(char **tokens);
+int     get_chunk_size(t_stack **a);
 /* --complex */
 void    radix_sort(t_stack **a, t_stack **b, t_bench *bench);
 /* utils */
