@@ -13,12 +13,11 @@ SRCS    = main.c \
           utils/ft_lstsize.c \
           utils/push_swap_utils.c \
           utils/ft_printf.c \
-          utils/ft_sqrt.c \
           utils/ft_strcmp.c \
           utils/disorder_metric.c \
           utils/ft_memset.c \
-          push_swap_algo/chunk_base_sort.c \
-          push_swap_algo/chunk_base_utils.c \
+          meidum_sort.c \
+          meidum_utils.c \
           push_swap_algo/radix.c \
           push_swap_algo/selection_sort.c \
           parsing.c \

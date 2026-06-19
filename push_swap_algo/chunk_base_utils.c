@@ -6,11 +6,12 @@
 /*   By: jmoerman <jmoerman@student.42.be>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/10 13:01:43 by jmoerman          #+#    #+#             */
-/*   Updated: 2026/06/18 16:24:46 by jmoerman         ###   ########.fr       */
+/*   Updated: 2026/06/19 13:33:29 by jmoerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+/*#include "push_swap.h"
+#include <stdio.h>
 
 t_stack	*chunk_exist_in_a(t_stack **a, int chunk_size, int i)
 {
@@ -81,8 +82,13 @@ void    pull_a(t_stack **a, t_stack **b, t_bench *bench)
 
 void    push_to_b(t_stack *node, int size, t_stack **a, t_stack **b, t_bench *bench)
 {
+	int	stack_size;
+
+	(void)size;
+	stack_size = ft_lstsize(*a);
         update_index(a);
-        if (node->index < size / 2)
+	printf("push_to_b: node value=%d index=%d stack_size=%d\n", node->value, node->index, stack_size);
+        if (node->index < stack_size / 2)
         {
                 while (node->index != 0)
                 {
@@ -100,4 +106,4 @@ void    push_to_b(t_stack *node, int size, t_stack **a, t_stack **b, t_bench *be
         }
         pb(a, b, 1, bench);
 }
-
+*/

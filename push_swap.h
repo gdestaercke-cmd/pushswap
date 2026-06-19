@@ -52,15 +52,27 @@ void	rrr(t_stack **a, t_stack **b, int print, t_bench *bench);
 /* --simple */
 void	selection_sort(t_stack **a, t_stack **b, t_bench *bench);
 /* --medium */
-void    chunk_base_sort(t_stack **a, t_stack **b, t_bench *bench);
+/*void    chunk_base_sort(t_stack **a, t_stack **b, t_bench *bench);
 t_stack *chunk_exist_in_a(t_stack **a, int chunk_size, int i);
 t_stack *find_max(t_stack **b);
 void    pull_a(t_stack **a, t_stack **b, t_bench *bench);
 void    push_to_b(t_stack *node, int size, t_stack **a, t_stack **b, t_bench *bench);
 void    free_tokens(char **tokens);
-int     get_chunk_size(t_stack **a);
+int     get_chunk_size(int size);*/
 /* --complex */
 void    radix_sort(t_stack **a, t_stack **b, t_bench *bench);
+
+
+void    free_tokens(char **tokens);
+void    chunk_base_sort(t_stack **a, t_stack **b, t_bench *bench);
+int     find_chunk_size(t_stack **a);
+int     find_num_chunk(t_stack **a, int chunk_size);
+int     find_delta(t_stack **a, t_stack *node);
+t_stack *find_the_one(t_stack **a, int i, int chunk_size);
+void    assign_rank(t_stack **a);
+void    push_to_b(t_stack **a, t_stack **b, t_stack *node, t_bench *bench);
+void    push_to_a(t_stack **a, t_stack **b, t_stack *max_node, t_bench *bench);
+t_stack *find_max(t_stack **b);
 /* utils */
 long	ft_atol(char *str);
 void	push_to_stack(t_stack **a, int nb);
