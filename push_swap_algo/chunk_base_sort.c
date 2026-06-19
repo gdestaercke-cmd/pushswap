@@ -6,56 +6,47 @@
 /*   By: gde-stae <gde-stae@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/10 12:58:52 by jmoerman          #+#    #+#             */
-/*   Updated: 2026/06/18 17:20:11 by gde-stae         ###   ########.fr       */
+/*   Updated: 2026/06/19 14:39:02 by gde-stae         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include <stdio.h>
 
-void	chunk_base_sort(t_stack **a, t_stack **b, t_bench *bench)
+void    chunk_base_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
-	int		size;
-	int		chunk_size;
-	int		num_chunk;
-	int		i;
-	t_stack	*node;
+    int     size;
+    int     chunk_size;
+    int     num_chunk;
+    int     i;
+    t_stack *node;
 
-	if (is_already_sorted(a))
-		return ;
-	size = ft_lstsize(*a);
-	chunk_size = get_chunk_size(a);
-	num_chunk = (size + chunk_size - 1) / chunk_size;
-	assign_ranks(a);
-	// juste après assign_ranks(a)
-	t_stack *tmp = *a;
-	while (tmp)
-	{
-    		printf("value: %d | rank: %d\n", tmp->value, tmp->rank);
-    		tmp = tmp->next;
-	}
-	i = 0;
-	while (i < num_chunk)
-	{
-		update_index(a);
-		node = chunk_exist_in_a(a, chunk_size, i);
-		while (node != NULL)
-		{
-			push_to_b(node, size, a, b, bench);
-			node = chunk_exist_in_a(a, chunk_size, i);
-		}
-		i++;
-	}
-	pull_a(a, b, bench);
-}
+    if (is_already_sorted(a))
+        return ;
+    size = ft_lstsize(*a);
+    
+    // ON FIXE LA TAILLE DU CHUNK ICI (environ 41 pour 500 nombres)
+    if (size <= 100)
+        chunk_size = size / 5;
+    else 
+        chunk_size = size / 12;
+    if (chunk_size <= 0)
+        chunk_size = 1;
 
-int	get_chunk_size(t_stack **a)
-{
-	int	n;
+    num_chunk = (size + chunk_size - 1) / chunk_size;
+    assign_ranks(a);
 
-	n = ft_lstsize(*a);
-	if (n <= 100)
-		return (n / 5);
-	else 
-		return (n / 12);
+    i = 0;
+    while (i < num_chunk)
+    {
+        node = chunk_exist_in_a(a, chunk_size, i);
+        while (node != NULL)
+        {
+            // On passe 'chunk_size' en paramètre pour qu'il soit fixe !
+            push_to_b(node, chunk_size, a, b, bench);
+            node = chunk_exist_in_a(a, chunk_size, i);
+        }
+        i++;
+    }
+    pull_a(a, b, bench);
 }

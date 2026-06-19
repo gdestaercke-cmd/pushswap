@@ -6,7 +6,7 @@
 /*   By: gde-stae <gde-stae@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/13 12:11:02 by gde-stae          #+#    #+#             */
-/*   Updated: 2026/06/18 14:16:01 by gde-stae         ###   ########.fr       */
+/*   Updated: 2026/06/19 13:42:33 by gde-stae         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int	printf_putstr(char *s)
 	int	counter;
 
 	if (!s)
-		write(1, "(null)", 6);
+		return (write(1, "(null)", 6));
 	counter = 0;
 	while (s[counter])
 	{
@@ -60,9 +60,9 @@ static int	ft_check_format(const char c, va_list arg)
 		len = ft_putchar_fd(va_arg(arg, int), 1);
 	else if (c == 's')
 		len = printf_putstr(va_arg(arg, char *));
-	else if (c == 'd')
+	else if ((c == 'd') || (c == 'i'))
 		len = printf_putnbr(va_arg(arg, int));
-	if (c == '%')
+	else if (c == '%')
 		len = ft_putchar_fd('%', 1);
 	return (len);
 }

@@ -6,7 +6,7 @@
 /*   By: gde-stae <gde-stae@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/18 00:49:48 by gde-stae          #+#    #+#             */
-/*   Updated: 2026/06/18 17:15:55 by gde-stae         ###   ########.fr       */
+/*   Updated: 2026/06/19 13:35:54 by gde-stae         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,5 @@ int	main(int ac, char **av)
 	}
 	if (has_bench == 1)
 		print_benchmark(get_strat_enum(choice, disorder), &bench, disorder);
-	if (ac > 1 && ft_strcmp(av[1], "--bench") == 0)
-		print_benchmark(get_strat_enum(choice, disorder), &bench, disorder);
-	return (0);
-}
+	ft_memset(&bench, 0, sizeof(t_bench)); // 👈 Crucial !
+	}

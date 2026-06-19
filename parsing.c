@@ -6,7 +6,7 @@
 /*   By: gde-stae <gde-stae@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/08 13:05:31 by jmoerman          #+#    #+#             */
-/*   Updated: 2026/06/18 17:11:47 by gde-stae         ###   ########.fr       */
+/*   Updated: 2026/06/19 13:56:04 by gde-stae         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ int	parsing(int ac, char **av, t_stack **a)
 				choice = 2;
 			else if ((ft_strcmp(av[i], "--bench") == 0))
 				choice = 3;
-			else if ((ft_strcmp(av[i], "--adaptative") == 0))
+			else if ((ft_strcmp(av[i], "--adaptive") == 0))
 				choice = 3;
 			else
 				error_exit(a);

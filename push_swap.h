@@ -56,7 +56,7 @@ void    chunk_base_sort(t_stack **a, t_stack **b, t_bench *bench);
 t_stack *chunk_exist_in_a(t_stack **a, int chunk_size, int i);
 t_stack *find_max(t_stack **b);
 void    pull_a(t_stack **a, t_stack **b, t_bench *bench);
-void    push_to_b(t_stack *node, int size, t_stack **a, t_stack **b, t_bench *bench);
+void    push_to_b(t_stack *node, t_stack **a, t_stack **b, t_bench *bench);
 void    free_tokens(char **tokens);
 /* --complex */
 void    radix_sort(t_stack **a, t_stack **b, t_bench *bench);
