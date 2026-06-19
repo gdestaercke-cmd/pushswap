@@ -16,8 +16,8 @@ SRCS    = main.c \
           utils/ft_strcmp.c \
           utils/disorder_metric.c \
           utils/ft_memset.c \
-          meidum_sort.c \
-          meidum_utils.c \
+          push_swap_algo/medium_sort.c \
+          push_swap_algo/medium_utils.c \
           push_swap_algo/radix.c \
           push_swap_algo/selection_sort.c \
           parsing.c \
