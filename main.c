@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jmoerman <jmoerman@student.42.be>          +#+  +:+       +#+        */
+/*   By: gde-stae <gde-stae@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/22 16:10:52 by jmoerman          #+#    #+#             */
-/*   Updated: 2026/06/22 18:56:00 by jmoerman         ###   ########.fr       */
+/*   Updated: 2026/06/22 21:37:17 by gde-stae         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ int	main(int ac, char **av)
 void	execute_strategy(t_stack **a, t_stack **b,
 		t_bench *bench, int flag_strategy)
 {
-	if (flag_strategy == 0)
+	if (flag_strategy == 0 || ft_lstsize(*a) <= 5)
 		selection_sort(a, b, bench);
 	else if (flag_strategy == 1)
 		chunk_base_sort(a, b, bench);
