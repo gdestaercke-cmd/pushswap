@@ -6,16 +6,16 @@
 /*   By: gde-stae <gde-stae@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/09 14:29:19 by gde-stae          #+#    #+#             */
-/*   Updated: 2026/06/18 01:01:32 by gde-stae         ###   ########.fr       */
+/*   Updated: 2026/06/22 19:41:53 by jmoerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void 	ra(t_stack **a, int print, t_bench *bench)
+void	ra(t_stack **a, int print, t_bench *bench)
 {
-	t_stack *first;
-	t_stack *last;
+	t_stack	*first;
+	t_stack	*last;
 
 	if (!*a || !(*a)->next)
 		return ;
@@ -26,16 +26,16 @@ void 	ra(t_stack **a, int print, t_bench *bench)
 	*a = first->next;
 	first->next = NULL;
 	last->next = first;
-	if(print)
+	if (print)
 		write(1, "ra\n", 3);
 	if (bench)
 		bench->ra++;
 }
 
-void 	rb(t_stack **b, int print, t_bench *bench)
+void	rb(t_stack **b, int print, t_bench *bench)
 {
-	t_stack *first;
-	t_stack *last;
+	t_stack	*first;
+	t_stack	*last;
 
 	if (!*b || !(*b)->next)
 		return ;
@@ -46,7 +46,7 @@ void 	rb(t_stack **b, int print, t_bench *bench)
 	*b = first->next;
 	first->next = NULL;
 	last->next = first;
-	if(print)
+	if (print)
 		write(1, "rb\n", 3);
 	if (bench)
 		bench->rb++;
@@ -54,10 +54,10 @@ void 	rb(t_stack **b, int print, t_bench *bench)
 
 void	rra(t_stack **a, int print, t_bench *bench)
 {
-	t_stack *last;
-	t_stack *prev;
+	t_stack	*last;
+	t_stack	*prev;
 
-	if(!*a || !(*a)->next)
+	if (!*a || !(*a)->next)
 		return ;
 	last = *a;
 	prev = NULL;
@@ -77,8 +77,8 @@ void	rra(t_stack **a, int print, t_bench *bench)
 
 void	rrb(t_stack **b, int print, t_bench *bench)
 {
-	t_stack *last;
-	t_stack *prev;
+	t_stack	*last;
+	t_stack	*prev;
 
 	if (!*b || !(*b)->next)
 		return ;

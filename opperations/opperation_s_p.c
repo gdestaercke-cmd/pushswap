@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   opperations.c                                      :+:      :+:    :+:   */
+/*   opperation_s_p.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jmoerman <jmoerman@student.42.be>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/08 14:13:39 by jmoerman          #+#    #+#             */
-/*   Updated: 2026/06/08 14:15:16 by jmoerman         ###   ########.fr       */
+/*   Updated: 2026/06/22 19:44:03 by jmoerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	sa(t_stack **a, int print, t_bench *bench)
 	if (!*a || !(*a)->next)
 		return ;
 	first = *a;
-	second =(*a)->next;
+	second = (*a)->next;
 	first->next = second->next;
 	second->next = first;
 	*a = second;
@@ -38,7 +38,7 @@ void	sb(t_stack **b, int print, t_bench *bench)
 	if (!*b || !(*b)->next)
 		return ;
 	first = *b;
-	second =(*b)->next;
+	second = (*b)->next;
 	first->next = second->next;
 	second->next = first;
 	if (bench)
@@ -48,11 +48,11 @@ void	sb(t_stack **b, int print, t_bench *bench)
 	bench->sb++;
 }
 
-void pa(t_stack **a, t_stack **b, int print, t_bench *bench)
+void	pa(t_stack **a, t_stack **b, int print, t_bench *bench)
 {
-	t_stack *tmp;
+	t_stack	*tmp;
 
-	if(!*b)
+	if (!*b)
 		return ;
 	tmp = *b;
 	*b = (*b)->next;
@@ -61,14 +61,14 @@ void pa(t_stack **a, t_stack **b, int print, t_bench *bench)
 	if (print)
 		write(1, "pa\n", 3);
 	if (bench)
-		bench->pa++; 
+		bench->pa++;
 }
 
-void pb(t_stack **a, t_stack **b, int print, t_bench *bench)
+void	pb(t_stack **a, t_stack **b, int print, t_bench *bench)
 {
-	t_stack *tmp;
+	t_stack	*tmp;
 
-	if(!*a)
+	if (!*a)
 		return ;
 	tmp = *a;
 	*a = (*a)->next;
@@ -77,5 +77,5 @@ void pb(t_stack **a, t_stack **b, int print, t_bench *bench)
 	if (print)
 		write(1, "pb\n", 3);
 	if (bench)
-		bench->pb++; 
+		bench->pb++;
 }

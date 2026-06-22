@@ -6,7 +6,7 @@
 /*   By: gde-stae <gde-stae@student.42belgium.be>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 18:10:52 by gde-stae          #+#    #+#             */
-/*   Updated: 2026/06/15 18:10:55 by gde-stae         ###   ########.fr       */
+/*   Updated: 2026/06/22 19:45:40 by jmoerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,10 @@
 
 float	compute_disorder(t_stack **a)
 {
-	int	mistakes;
-	int	total_pairs;
-	t_stack *current;
-	t_stack *runner;
+	int		mistakes;
+	int		total_pairs;
+	t_stack	*current;
+	t_stack	*runner;
 
 	mistakes = 0;
 	total_pairs = 0;

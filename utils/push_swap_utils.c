@@ -1,9 +1,21 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap_utils.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jmoerman <jmoerman@student.42.be>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/06/22 19:57:25 by jmoerman          #+#    #+#             */
+/*   Updated: 2026/06/22 19:59:04 by jmoerman         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 void	push_to_stack(t_stack **a, int nb)
 {
-	t_stack *new;
-	t_stack *current;
+	t_stack	*new;
+	t_stack	*current;
 
 	new = malloc(sizeof(t_stack));
 	if (!new)
@@ -27,9 +39,9 @@ void	push_to_stack(t_stack **a, int nb)
 	}
 }
 
-int	check_duplicate(t_stack *stack,  int num)
+int	check_duplicate(t_stack *stack, int num)
 {
-	while (stack  != NULL)
+	while (stack != NULL)
 	{
 		if (stack->value == num)
 			return (1);
@@ -45,9 +57,9 @@ void	error_exit(t_stack **a)
 	exit(1);
 }
 
-void free_stack(t_stack **a)
+void	free_stack(t_stack **a)
 {
-	t_stack *tmp;
+	t_stack	*tmp;
 
 	while (*a)
 	{
@@ -57,10 +69,10 @@ void free_stack(t_stack **a)
 	}
 }
 
-void update_index(t_stack **a)
+void	update_index(t_stack **a)
 {
-	t_stack *current;
-	int index;
+	t_stack	*current;
+	int		index;
 
 	current = *a;
 	index = 0;

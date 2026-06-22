@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   benchmark.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gde-stae <gde-stae@student.42.fr>          +#+  +:+       +#+        */
+/*   By: jmoerman <jmoerman@student.42.be>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/06/17 21:13:58 by gde-stae          #+#    #+#             */
-/*   Updated: 2026/06/18 14:14:36 by gde-stae         ###   ########.fr       */
+/*   Created: 2026/06/22 17:19:01 by jmoerman          #+#    #+#             */
+/*   Updated: 2026/06/22 18:47:07 by jmoerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static const char	*strat_name(t_strategy s)
+const char	*strat_name(t_strategy s)
 {
 	if (s == STRAT_SIMPLE)
 		return ("simple");
@@ -23,7 +23,7 @@ static const char	*strat_name(t_strategy s)
 	return ("adaptive");
 }
 
-static const char	*strat_class(t_strategy s, double disorder)
+const char	*strat_class(t_strategy s, double disorder)
 {
 	if (s == STRAT_SIMPLE)
 		return ("O(n^2)");
@@ -38,21 +38,35 @@ static const char	*strat_class(t_strategy s, double disorder)
 	return ("O(n log n)");
 }
 
-static int	total_ops(t_bench *bench)
+int	total_ops(t_bench *bench)
 {
-	return  (bench->sa + bench->sb + bench->ss + bench->pa + bench->pb
+	return (bench->sa + bench->sb + bench->ss + bench->pa + bench->pb
 		+ bench->ra + bench->rb + bench->rr + bench->rra + bench->rrb
 		+ bench->rrr);
 }
 
-void	print_benchmark(t_strategy s, t_bench *bench, double disorder)
+void	print_benchmark(int strategy_int, t_bench *bench, float disorder)
 {
-	ft_printf("[bench] disorder: %d%%\n", (int)(disorder * 100));
+	t_strategy	s;
+	int			disorder_percent;
+	int			decimals;
+	float		value;
+
+	s = (t_strategy)strategy_int;
+	value = 100 * disorder;
+	disorder_percent = (int)value;
+	decimals = (int)((value - (float)disorder_percent) * 100);
+	if (decimals < 0)
+		decimals = -decimals;
+	if (decimals < 10)
+		ft_printf("[bench] disorder: %d.0%d%%\n", disorder_percent, decimals);
+	else
+		ft_printf("[bench] disorder: %d.%d%%\n", disorder_percent, decimals);
 	ft_printf("[bench] strategy: %s (%s)\n", strat_name(s),
 		strat_class(s, disorder));
 	ft_printf("[bench] total ops: %d\n", total_ops(bench));
-	ft_printf("[bench] sa: %d sb: %d ss: %d pa: %d pb: %d ra: %d ",
+	ft_printf("[bench] sa: %d sb: %d ss: %d pa: %d pb: %d\n",
 		bench->sa, bench->sb, bench->ss, bench->pa, bench->pb, bench->ra);
-	ft_printf("rb: %d rr: %d rra: %d rrb: %d rrr: %d\n",
-		bench->rb, bench->rr, bench->rra, bench->rrb, bench->rrr);
+	ft_printf("ra: %d rb: %d rr: %d rra: %d rrb: %d rrr: %d\n",
+		bench->ra, bench->rb, bench->rr, bench->rra, bench->rrb, bench->rrr);
 }

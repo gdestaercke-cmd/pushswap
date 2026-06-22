@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   meidum_sort.c                                      :+:      :+:    :+:   */
+/*   medium_sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jmoerman <jmoerman@student.42.be>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 13:34:46 by jmoerman          #+#    #+#             */
-/*   Updated: 2026/06/19 16:37:49 by jmoerman         ###   ########.fr       */
+/*   Updated: 2026/06/22 20:18:56 by jmoerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,9 @@
 
 void	chunk_base_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
-	int	chunk_size;
-	int	num_chunk;
-	int	i;
-	t_stack	*node;
+	int		chunk_size;
+	int		num_chunk;
+	int		i;
 
 	chunk_size = find_chunk_size(a);
 	num_chunk = find_num_chunk(a, chunk_size);
@@ -25,9 +24,9 @@ void	chunk_base_sort(t_stack **a, t_stack **b, t_bench *bench)
 	i = 0;
 	while (i < num_chunk)
 	{
-		while ((node = find_the_one(a, i, chunk_size)))
+		while (find_the_one(a, i, chunk_size))
 		{
-			push_to_b(a, b, node, bench);
+			push_to_b(a, b, find_the_one(a, i, chunk_size), bench);
 		}
 		i++;
 	}
@@ -57,16 +56,6 @@ int	find_num_chunk(t_stack **a, int chunk_size)
 	return (num_chunk);
 }
 
-int	ft_sqrt(int n)
-{
-	int	i;
-
-	i = 0;
-	while ((i * i) + 1 <= n)
-		i++;
-	return (i);
-}
-
 int	find_delta(t_stack **a, t_stack *node)
 {
 	int	size;
@@ -77,7 +66,7 @@ int	find_delta(t_stack **a, t_stack *node)
 	delta = 0;
 	if (node->index < size / 2)
 		delta = node->index;
-	else 
+	else
 		delta = size - node->index;
 	return (delta);
 }
@@ -86,14 +75,15 @@ t_stack	*find_the_one(t_stack **a, int i, int chunk_size)
 {
 	t_stack	*current;
 	t_stack	*closer;
-	int	min_delta;
+	int		min_delta;
 
 	current = *a;
 	closer = NULL;
 	min_delta = INT_MAX;
 	while (current != NULL)
 	{
-		if (current->rank >= i * chunk_size && current->rank < (i + 1) * chunk_size)
+		if (current->rank >= i * chunk_size
+			&& current->rank < (i + 1) * chunk_size)
 		{
 			if (find_delta(a, current) < min_delta)
 			{

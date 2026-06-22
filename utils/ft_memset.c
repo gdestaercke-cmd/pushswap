@@ -6,22 +6,21 @@
 /*   By: gde-stae <gde-stae@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 17:51:13 by jmoerman          #+#    #+#             */
-/*   Updated: 2026/06/18 01:07:06 by gde-stae         ###   ########.fr       */
+/*   Updated: 2026/06/22 19:50:39 by jmoerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void    *ft_memset(void *s, int c, size_t n)
+void	*ft_memset(void *s, int c, size_t n)
 {
-        size_t  i;
+	size_t	i;
 
-        i = 0;
-        while (i < n)
-        {
-                ((unsigned char *)s)[i] = c;
-                i++;
-        }
-        return (s);
+	i = 0;
+	while (i < n)
+	{
+		((unsigned char *)s)[i] = c;
+		i++;
+	}
+	return (s);
 }
-

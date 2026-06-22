@@ -6,7 +6,7 @@
 /*   By: gde-stae <gde-stae@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/09 12:31:38 by gde-stae          #+#    #+#             */
-/*   Updated: 2026/06/18 01:15:08 by gde-stae         ###   ########.fr       */
+/*   Updated: 2026/06/22 20:23:04 by jmoerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,8 @@
 void	assign_ranks(t_stack **a)
 {
 	t_stack	*current;
-	t_stack *runner;
-	int rank;
+	t_stack	*runner;
+	int		rank;
 
 	current = *a;
 	while (current != NULL)
@@ -34,12 +34,15 @@ void	assign_ranks(t_stack **a)
 	}
 }
 
-void	execut_radix(t_stack **a, t_stack **b, int size, int max_bits,
-			t_bench *bench)
+void	execut_radix(t_stack **a, t_stack **b, int size, t_bench *bench)
 {
 	int	i;
 	int	j;
+	int	max_bits;
 
+	max_bits = 0;
+	while (((size - 1) >> max_bits) != 0)
+		max_bits++;
 	i = 0;
 	while (i < max_bits)
 	{
@@ -62,7 +65,7 @@ void	radix_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
 	int	max_bits;
 	int	size;
-	
+
 	if (!a || !b)
 		return ;
 	assign_ranks(a);
@@ -70,5 +73,5 @@ void	radix_sort(t_stack **a, t_stack **b, t_bench *bench)
 	max_bits = 0;
 	while (((size - 1) >> max_bits) != 0)
 		max_bits++;
-	execut_radix( a, b, size, max_bits, bench);
+	execut_radix(a, b, size, bench);
 }

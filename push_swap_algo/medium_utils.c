@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   meidum_utils.c                                     :+:      :+:    :+:   */
+/*   medium_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jmoerman <jmoerman@student.42.be>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 13:36:03 by jmoerman          #+#    #+#             */
-/*   Updated: 2026/06/19 16:37:57 by jmoerman         ###   ########.fr       */
+/*   Updated: 2026/06/22 20:14:47 by jmoerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,14 +15,14 @@
 void	assign_rank(t_stack **a)
 {
 	t_stack	*current;
-	t_stack *runner;
-	int	rank;
+	t_stack	*runner;
+	int		rank;
 
 	current = *a;
 	runner = *a;
 	rank = 0;
 	while (current != NULL)
-	{	
+	{
 		while (runner != NULL)
 		{
 			if (current->value > runner->value)
@@ -90,7 +90,7 @@ t_stack	*find_max(t_stack **b)
 {
 	t_stack	*current;
 	t_stack	*max_node;
-	int	max_rank;
+	int		max_rank;
 
 	max_rank = (*b)->rank;
 	current = *b;
@@ -105,4 +105,14 @@ t_stack	*find_max(t_stack **b)
 		current = current->next;
 	}
 	return (max_node);
+}
+
+int	ft_sqrt(int n)
+{
+	int	i;
+
+	i = 0;
+	while ((i * i) + 1 <= n)
+		i++;
+	return (i);
 }

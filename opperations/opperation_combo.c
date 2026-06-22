@@ -6,7 +6,7 @@
 /*   By: gde-stae <gde-stae@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/09 14:33:03 by gde-stae          #+#    #+#             */
-/*   Updated: 2026/06/18 01:06:28 by gde-stae         ###   ########.fr       */
+/*   Updated: 2026/06/22 19:39:10 by jmoerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,7 @@ void	ss(t_stack **a, t_stack **b, int print, t_bench *bench)
 		bench->ss++;
 }
 
-
-
-void 	rr(t_stack **a, t_stack **b, int print, t_bench *bench)
+void	rr(t_stack **a, t_stack **b, int print, t_bench *bench)
 {
 	ra(a, 0, bench);
 	rb(b, 0, bench);
@@ -33,8 +31,6 @@ void 	rr(t_stack **a, t_stack **b, int print, t_bench *bench)
 	if (bench)
 		bench->rr++;
 }
-
-
 
 void	rrr(t_stack **a, t_stack **b, int print, t_bench *bench)
 {
