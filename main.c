@@ -6,7 +6,7 @@
 /*   By: gde-stae <gde-stae@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/22 16:10:52 by jmoerman          #+#    #+#             */
-/*   Updated: 2026/06/22 21:37:17 by gde-stae         ###   ########.fr       */
+/*   Updated: 2026/06/23 16:04:10 by jmoerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,13 +27,14 @@ int	main(int ac, char **av)
 	parsing(ac, av, &a, &flag);
 	if (is_already_sorted(&a))
 		return (0);
+	bench.quiet = flag.quiet;
 	ft_memset(&bench, 0, sizeof(t_bench));
+	disorder = compute_disorder(&a);
 	execute_strategy(&a, &b, &bench, flag.strategy);
 	if (flag.bench == 1)
-	{
-		disorder = compute_disorder(&a);
 		print_benchmark(flag.strategy, &bench, disorder);
-	}
+	free_stack(&a);
+	free_stack(&b);
 	return (0);
 }
 

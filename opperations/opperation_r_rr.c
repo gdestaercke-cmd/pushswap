@@ -6,7 +6,7 @@
 /*   By: gde-stae <gde-stae@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/09 14:29:19 by gde-stae          #+#    #+#             */
-/*   Updated: 2026/06/22 19:41:53 by jmoerman         ###   ########.fr       */
+/*   Updated: 2026/06/23 15:52:59 by jmoerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ void	ra(t_stack **a, int print, t_bench *bench)
 	*a = first->next;
 	first->next = NULL;
 	last->next = first;
-	if (print)
+	if (print && bench->quiet == 0)
 		write(1, "ra\n", 3);
 	if (bench)
 		bench->ra++;
@@ -46,7 +46,7 @@ void	rb(t_stack **b, int print, t_bench *bench)
 	*b = first->next;
 	first->next = NULL;
 	last->next = first;
-	if (print)
+	if (print && bench->quiet == 0)
 		write(1, "rb\n", 3);
 	if (bench)
 		bench->rb++;
@@ -69,7 +69,7 @@ void	rra(t_stack **a, int print, t_bench *bench)
 	prev->next = NULL;
 	last->next = *a;
 	*a = last;
-	if (print)
+	if (print && bench->quiet == 0)
 		write(1, "rra\n", 4);
 	if (bench)
 		bench->rra++;
@@ -92,7 +92,7 @@ void	rrb(t_stack **b, int print, t_bench *bench)
 	prev->next = NULL;
 	last->next = *b;
 	*b = last;
-	if (print)
+	if (print && bench->quiet == 0)
 		write(1, "rrb\n", 4);
 	if (bench)
 		bench->rrb++;

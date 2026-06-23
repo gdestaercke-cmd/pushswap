@@ -6,7 +6,7 @@
 /*   By: jmoerman <jmoerman@student.42.be>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/08 14:13:39 by jmoerman          #+#    #+#             */
-/*   Updated: 2026/06/22 19:44:03 by jmoerman         ###   ########.fr       */
+/*   Updated: 2026/06/23 15:54:12 by jmoerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ void	sa(t_stack **a, int print, t_bench *bench)
 	*a = second;
 	if (bench)
 		bench->sa++;
-	if (print)
+	if (print && bench->quiet == 0)
 		write(1, "sa\n", 3);
 }
 
@@ -43,7 +43,7 @@ void	sb(t_stack **b, int print, t_bench *bench)
 	second->next = first;
 	if (bench)
 		*b = second;
-	if (print)
+	if (print && bench->quiet == 0)
 		write(1, "sb\n", 3);
 	bench->sb++;
 }
@@ -58,7 +58,7 @@ void	pa(t_stack **a, t_stack **b, int print, t_bench *bench)
 	*b = (*b)->next;
 	tmp->next = *a;
 	*a = tmp;
-	if (print)
+	if (print && bench->quiet == 0)
 		write(1, "pa\n", 3);
 	if (bench)
 		bench->pa++;
@@ -74,7 +74,7 @@ void	pb(t_stack **a, t_stack **b, int print, t_bench *bench)
 	*a = (*a)->next;
 	tmp->next = *b;
 	*b = tmp;
-	if (print)
+	if (print && bench->quiet == 0)
 		write(1, "pb\n", 3);
 	if (bench)
 		bench->pb++;

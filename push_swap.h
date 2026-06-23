@@ -6,7 +6,7 @@
 /*   By: jmoerman <jmoerman@student.42.be>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/22 19:37:44 by jmoerman          #+#    #+#             */
-/*   Updated: 2026/06/22 20:25:56 by jmoerman         ###   ########.fr       */
+/*   Updated: 2026/06/23 15:49:23 by jmoerman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,7 @@ typedef struct s_flag
 {
 	int	strategy;
 	int	bench;
+	int	quiet;
 }	t_flag;
 
 typedef struct s_stack
@@ -55,6 +56,7 @@ typedef struct s_bench
 	int	rrb;
 	int	rrr;
 	int	total;
+	int	quiet;
 }	t_bench;
 
 /* ************************************************************************** */

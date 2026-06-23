@@ -36,12 +36,12 @@ $(NAME): $(OBJS)
 
 clean:
 	rm -f $(OBJS) \
-    rm -f .txt \
+    rm -f *.txt \
     rm -f ARG=*
 
 fclean: clean
 	rm -f $(NAME) \
-    rm -f .txt \
+    rm -f *.txt \
     rm -f ARG=*
 
 re: fclean all
