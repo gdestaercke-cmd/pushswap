@@ -3,22 +3,9 @@
 
 <img src="https://upload.wikimedia.org/wikipedia/commons/e/ef/Sorting_shaker_sort_anim.gif">
 
-# PUSH-SWAP
+# Description PUSH-SWAP
 
 Push Swap is a sorting algorithm implementation project and part of the Codam/school 42 core curriculum. The project tasks the students with writing a program in C that takes an unsorted list of integers as input and sorts them in ascending order using only two "stacks" and a limited set of operations. The aim of the project is to test the student's understanding of various sorting algorithms, their corresponding complexities and data structures, and the student's ability to implement this in code.
-
-In this repository, you'll find my implementation of the push swap project, as well as detailed information on how to use the program and some of its pros and cons. We have also included my thought process and some tips for how to approach the project. Whether you're a 42 student looking to learn more about algorithm design and optimization, or just someone curious about the push swap algorithm, I hope this repository will be a helpful resource for you.
-
-## Installation and Usage
-
-To install Push Swap [download](https://github.com/arommers/push_swap/archive/master.zip) the program and use the command 'cd' to move to the push_swap folder.
-
-Run 'make' to compile all the files and run the executable 'push_swap' followed by a random number of integers
-
-```
-./push_swap 24 -1 5673 -298 69 420
-```
-## Instructions
 
 To sort the input arguments, the Push Swap program uses two stacks (Stack A and B) and a set of allowed operations. It starts with all the numbers in stack A, and an empty stack B. The allowed operations include:
 
@@ -83,19 +70,19 @@ With this method we can simplify any list of integers to make them in the range 
 
 When binary sorting with radix sort, each element in the list is viewed as a string of bits, and the algorithm sorts the elements based on the values of each bit position, starting from the least significant bit (rightmost) to the most significant bit (leftmost). This process is repeated until all bit positions have been considered, and the list is sorted. As mentioned above, one of the reasons why we reduce the actual numbers to index values. Less bits to take into consideration.
 
-#### Selection Sort (--simple)
+### 1. Selection Sort (--simple)
 
 Selection Sort is a simple and intuitive comparison-based sorting algorithm that operates by virtually dividing an array into a sorted and an unsorted section. During each iteration of its main loop, the program scans the entire unsorted area to identify the element with the absolute minimum value. Once this smallest element is located, the algorithm physically swaps it with the first element of the unsorted zone, permanently integrating it into the sorted sequence and shifting the boundary one position to the right. This geometric process repeats methodically until the unsorted zone is reduced to a single element, guaranteeing that the entire array is fully sorted. Although its spatial complexity is optimal since it operates directly in-place without requiring extra memory (O(1)), its time complexity remains quadratic (O(n2)) under all scenarios, making it inefficient for large data volumes but highly effective at minimizing the actual number of memory write operations.
 
 Voici le paragraphe de 10 lignes expliquant le fonctionnement de ton algorithme **Medium Sort** (le tri par Chunks/blocs que tu as codé pour `push_swap`), traduit directement en anglais :
 
-#### the chunk algo (--medium)
+### 2. the chunk algo (--medium)
 
 Medium sort often implemented as a chunk-based or hourglass sorting algorithm, is an efficient hybrid approach designed to optimize the push_swap problem by balancing element positioning between two stacks. The program begins by indexing and assigning relative ranks to all elements in stack A, then divides the dataset into a fixed number of homogeneous blocks called chunks based on the initial total size. During the first phase, the algorithm continuously scans stack A from both the top and the bottom to locate the closest available element belonging to the current chunk, bringing it to the summit using the fewest possible rotations (`ra` or `rra`) before pushing it into stack B (`pb`). To prevent massive overhead during the later retrieval phase, a crucial optimization technique checks if the pushed element falls into the lower half of its chunk, conditionally executing a fast rotation (`rb`) to pre-sort stack B into a structured hourglass shape. Once stack A is completely emptied, the second phase triggers a methodical retrieval loop where the absolute maximum element of stack B is systematically located and brought to the top via targeted rotations before being pushed back (`pa`), ensuring that stack A recovers a fully sorted sequence within a highly competitive number of operations.
 
 
 
-#### The radix algo (--complex)
+### 3. The radix algo (--complex)
 
 When we take our earlier input ```4 0 6 1 5 2 3``` their binary equivalents will be ```100 000 110 001 101 010 11```.
 The first argument will be at the top of our stack and subsequent numbers will be added behind/below it.
@@ -161,18 +148,63 @@ This tool gives us a visual representation of the steps and instructions taken b
 
 Although the radix sorting algorithm is stable and efficient when it comes to sorting a large amount of numbers, my implementation of it has areas where it sadly doesn't excel when limiting it to only two "buckets" or stacks. Specifically in the small to medium range of numbers. When we want to sort a small amount of input or when our input is almost completely sorted, safe for one or two elements, radix sorting on the bits will still take into consideration every bit position of every number. This makes it wildly inefficient in these instances. Especially when being considered in the context of the Codam/ School 42 assigment. During the evaluation your code will be tested with different and specific amounts of input. Each input will be allowed only a certain amount of instructions and will be rated accordingly. Small amounts of input therefor had to be hardcoded to conform to these requirement, where radix sorting just didn't suffice. Even in the instance of midrange input radix needed a suboptimal amount of instructions.
 
-## Concluding remarks
+# Instructions
 
-Push swap was an interesting way to get my toes wet with the concept of sorting algorithms and everything it entails. Through the project, I gained a deeper understanding of how algorithms work and the principles that underlie them. Not only did push offer the opportunity to dive into sorting algorithms, it also provided a setting to fumble around with creating linked lists and manipulating them with pointers. Working with pointers is still a humbling experience but this project furthered my understanding and application of them.
+Run 'make' to compile all the files and run the executable 'push_swap' followed by a random number of integers
 
-Overall, I found the push swap project to be an engaging experience that deepened my appreciation for the intricacies of programming and algorithms. It challenged me to think critically and creatively, and provided me with valuable insights that I will carry with me as I continue to grow and develop as a programmer.
+To clean the object files and library, run ``make clean`` and ``make fclean``, respectively.
 
-## Sources
+To fclean and compile again, run ``make re`` in the terminal.
 
-push_swap correction
+##### for pass "24 -1 5673 -298 69 420" digit to a ascending order use this command;
+```
+./push_swap 24 -1 5673 -298 69 420
+```
+#### Use "--simple", "--medium", "--complex", "--adaptive", for force the programme to use the algo.
+```
+./push_swap --simple 24 -1 5673 -298 69 420
+```
+#### add "--bench" in your command for see the % of disorder, the algo used, total operation and the number to movement used
+```
+./push_swap --bench --medium 24 -1 5673 -298 69 420
+```
+exemple in the linux terminal:
+```
+fu-r9-p7% ./push_swap --bench --adaptive 24 -1 5673 -298 69 420
+pb (<-operation one)
+pb
+ra
+pb
+pb
+pb
+pb
+pa
+pa
+pa
+rrb
+pa
+rrb
+pa
+pa
+[bench] disorder: 40.00%
+[bench] strategy: adaptive (O(n sqrt n))
+[bench] total ops: 15
+[bench] sa: 0 sb: 0 ss: 0 pa: 6 pb: 6
+ra: 1 rb: 0 rr: 0 rra: 0 rrb: 2 rrr: 0
+```
 
+
+## RESOURCES
+
+#### Ducumentation:
+- push_swap correction per to per
+- youtube (OcenoC)
 - discution with other student
+- github for the README
+- wikipeda (for unterstand the formul)
+#### ia:
 - Gemini for untherstand the benchmark
 - Claude for test thr push_swap performance and deep answers
-- github for the README
-- wikipeda
+#### Contribution:
+- Jeremie did the medium and simple functions, opperations algo, as well as the parsing. 
+- Gringoire did the complex function, the readme, makefile, and the benchmark.
